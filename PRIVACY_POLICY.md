@@ -99,7 +99,7 @@ does not automatically delete the row when it leaves a guild; deletion must be
 performed separately by an authorized operator. Static `hangman.json`, `quiz.json`, and
 `game_commands_data.json` contain read-only game content. Operational bot state
 is stored in MariaDB. The separate broadcast utility also writes the reports
-described in Section 3.14.
+described in Section 3.13.
 
 ### 3.5 Blacklists and emergency state
 
@@ -114,7 +114,7 @@ state, not necessarily historical application log entries.
 
 ---
 
-## 3.6 Moderation warning records
+### 3.6 Moderation warning records
 
 When staff use the warning features, MariaDB stores the warned user's ID,
 moderator's ID, guild ID, case number, warning reason, issue time,
@@ -128,7 +128,7 @@ automatic retention or deletion schedule for warning history or audit records,
 and leaving a guild does not delete them. Authorized moderators can manage
 warning state through the Bot; database deletion is a separate operator action.
 
-## 3.7 Music feature data
+### 3.7 Music feature data
 
 Music queues, current playback state, track metadata used by playback, and
 `!last` state are held in memory and normally disappear when the bot process
@@ -137,7 +137,7 @@ database. Search queries or supplied URLs are sent to YouTube/SoundCloud through
 yt-dlp; those services may receive the request and the network address of the
 bot host. The Bot does not maintain a durable user search-history table.
 
-## 3.8 Per-guild flood protection
+### 3.8 Per-guild flood protection
 
 Flood-protection settings (thresholds, time window, and mitigation mode) are
 stored with guild configuration in MariaDB until changed. User, channel, and
@@ -146,7 +146,7 @@ Security telemetry stores aggregate counters; application logs may record IDs
 and trigger/error details. No dedicated per-message flood-event history table
 is written by the current code.
 
-## 3.9 Reminder data
+### 3.9 Reminder data
 
 `!reminder` and `!scheduled-reminder` create rows in MariaDB. Stored fields
 include the reminder ID, creator user ID, optional guild ID, destination channel
@@ -165,7 +165,7 @@ Commands issued in a guild are visible in that channel to its members. Reminder
 text can also be sent by the Bot to a Discord DM or channel according to the
 selected delivery type.
 
-## 3.10 Polls and votes
+### 3.10 Polls and votes
 
 An active `!poll` is stored in MariaDB with its Discord message ID, optional
 guild ID, channel ID, creator ID, question, option labels/order, finite-vote
@@ -179,7 +179,7 @@ poll expires or is deleted with `!deletepoll`; no poll history is retained by
 the application after deletion. Poll messages themselves are Discord messages
 and are subject to Discord's retention and deletion controls.
 
-## 3.11 Reaction roles
+### 3.11 Reaction roles
 
 Reaction-role mappings stored in MariaDB contain guild ID, channel ID, message
 ID, emoji, and role ID. The mapping remains until cleared with
@@ -188,7 +188,7 @@ added or removed, the Bot looks up the mapping and changes the reacting
 member's role in Discord. The mapping table does not store a history of who
 reacted.
 
-## 3.12 Runtime telemetry
+### 3.12 Runtime telemetry
 
 Telemetry is held in memory while the process runs and written about every 15
 seconds to MariaDB. It includes bot instance ID, host name and optional
@@ -210,7 +210,7 @@ restarts; the database snapshot remains until overwritten for that instance.
 Dashboard responses expose only a reduced public subset; the console overlay
 reads the fuller snapshot locally.
 
-## 3.13 Broadcast reports
+### 3.13 Broadcast reports
 
 The separate broadcast utility writes a timestamped JSON report to
 `tools/broadcast_system/logs/` after a broadcast attempt. The report contains a
@@ -241,7 +241,7 @@ Your data is **NOT** used for:
 - Profiling or behavioral analysis
 - Sale of personal data
 
-Data is sent to external service providers only when a requested feature needs them, as described in Section 6.
+Data is sent to external service providers only when a requested feature needs them, as described in Section 7.
 
 The Bot is operated on a non-commercial basis. Data is not sold or used for
 advertising.
@@ -464,7 +464,7 @@ processing or object. Whether a request can be granted depends on the
 processing purpose and applicable law. Turning off guild command logging does
 not erase existing database records or disable all operational logs.
 
-### Article 19: Right to Data Portability
+### Article 20: Right to Data Portability
 You have the right to receive your data in machine-readable format.
 
 The Bot has no self-service data-export command. Contact the controller to
@@ -480,7 +480,7 @@ not disable all operational logging or feature persistence.
 
 **Contact Method:**
 - Discord DM to: Bot Owner (Dennis Plischke)
-- E-Mail to: dennisplischke755@gmail.com
+- E-Mail to: [dennisplischke755@gmail.com](mailto:dennisplischke755@gmail.com)
 - Include: Your User ID, Request Type, Details
 
 **Response Time:** Within the period required by applicable data-protection law
@@ -592,9 +592,9 @@ You can reach out for:
 - The `/privacy` command displays a short privacy summary
 
 **Alternative Contacts:**
-- E-Mail: dennisplischke755@gmail.com
-- GitHub Issues: https://github.com/MinecraftLetsPlay/MCLP-Discord-Bot/issues
-- GitHub Discussions: https://github.com/MinecraftLetsPlay/MCLP-Discord-Bot/discussions
+- E-Mail: [dennisplischke755@gmail.com](mailto:dennisplischke755@gmail.com)
+- GitHub Issues: [https://github.com/MinecraftLetsPlay/MCLP-Discord-Bot/issues](https://github.com/MinecraftLetsPlay/MCLP-Discord-Bot/issues)
+- GitHub Discussions: [https://github.com/MinecraftLetsPlay/MCLP-Discord-Bot/discussions](https://github.com/MinecraftLetsPlay/MCLP-Discord-Bot/discussions)
 - Requests will be handled within the period required by applicable data-protection law
 
 **Data Subject Access:**

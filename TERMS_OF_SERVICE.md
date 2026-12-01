@@ -88,6 +88,7 @@ The Bot provides the following comprehensive features:
   - Deactivates emergency lockdown and/or global cooldown
   - Restores bot status to normal
   - Clears active persisted emergency state from MariaDB configuration
+
 **Emergency State Persistence:** Active emergency settings are stored in MariaDB
 and restored after restart. They remain active until reset or changed by an
 authorized operator.
@@ -301,16 +302,16 @@ files are not backed up. Details are in the Privacy Policy.
 
 ---
 
-## 6.4 Blacklist System
+### 6.4 Blacklist System
 
-### 6.4.1 Purpose
+#### 6.4.1 Purpose
 
 The Bot maintains global blacklists to enforce compliance with these Terms and protect service integrity:
 
 - **User Blacklist:** Blocks listed user IDs from passing the Bot's command access checks
 - **Server Blacklist:** Blocks listed guild IDs from passing the Bot's command access checks
 
-### 6.4.2 Blacklist Enforcement
+#### 6.4.2 Blacklist Enforcement
 
 **How Blacklists Work:**
 - Blacklisted users cannot execute prefix commands or application commands covered by the Bot's blacklist checks
@@ -323,7 +324,7 @@ The Bot maintains global blacklists to enforce compliance with these Terms and p
 - Stored as Discord IDs; these identifiers may be personal data
 - Kept until an authorized operator removes the entry
 
-### 6.4.3 Blacklist Management
+#### 6.4.3 Blacklist Management
 
 **Who Can Manage Blacklists:**
 - Bot owner (Dennis Plischke)
@@ -344,7 +345,7 @@ The Bot maintains global blacklists to enforce compliance with these Terms and p
 - Hosting illegal content
 - Other severe violations
 
-### 6.4.4 Blacklist Appeals
+#### 6.4.4 Blacklist Appeals
 
 Users or server administrators who believe they have been blacklisted
 incorrectly may contact the operator for review:
@@ -357,7 +358,7 @@ incorrectly may contact the operator for review:
 
 ---
 
-## 6.5 Rate Limiting & Cooldowns
+### 6.5 Rate Limiting & Cooldowns
 
 The Bot enforces rate limits to ensure fair service:
 
@@ -705,7 +706,8 @@ mandatory legal rights or separate agreements.
 
 - **Discord:** Message the bot owner (Dennis Plischke)
 - **Server:** MCLP (MinecraftLetsPlay Discord) [Invite](https://discord.com/invite/tssKYweM3h)
-- **E-Mail:** Dennisplischke755@gmail.com
+- **E-Mail:** [Dennisplischke755@gmail.com](mailto:Dennisplischke755@gmail.com)
+
 Privacy requests are handled within applicable statutory time limits. Other
 enquiries are answered as reasonably practicable.
 
@@ -713,7 +715,7 @@ enquiries are answered as reasonably practicable.
 See Privacy Policy ([`PRIVACY_POLICY.md`](./PRIVACY_POLICY.md)) for detailed information.
 
 **For Bug Reports:**  
-GitHub Issues (if public repository available)
+[GitHub Issues](https://github.com/MinecraftLetsPlay/MCLP-Discord-Bot/issues) (if public repository available)
 
 ---
 
