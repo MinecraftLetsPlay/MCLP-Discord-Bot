@@ -177,7 +177,7 @@ If you add the Bot to your server, you are responsible for:
 
 Global administrative commands check the configured global whitelist.
 Dennis Plischke and Robin Stiller are the authorized operators for production.
-Guild-level commands use the configured guildauthorization list or,
+Guild-level commands use the configured guild authorization list or,
 for some commands, Discord administrator/server-owner
 permissions. Actual access depends on the relevant command and deployment
 configuration.
