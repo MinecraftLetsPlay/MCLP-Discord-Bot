@@ -255,7 +255,7 @@ Moderation commands (!kick, !ban, !timeout, !warn):
 
 - May only be used by users who pass the Bot's guild authorization checks; the required Discord permissions also depend on the action
 - Must comply with Discord's Community Guidelines
-- Abuse may result in blacklisting (see Section 6.5) or a request to remove the bot from your server
+- Abuse may result in blacklisting (see Section 6.4) or a request to remove the bot from your server
 - A global blacklist decision can be reviewed by contacting the operator
 
 ---
@@ -301,16 +301,16 @@ files are not backed up. Details are in the Privacy Policy.
 
 ---
 
-## 6.5 Blacklist System
+## 6.4 Blacklist System
 
-### 6.5.1 Purpose
+### 6.4.1 Purpose
 
 The Bot maintains global blacklists to enforce compliance with these Terms and protect service integrity:
 
 - **User Blacklist:** Blocks listed user IDs from passing the Bot's command access checks
 - **Server Blacklist:** Blocks listed guild IDs from passing the Bot's command access checks
 
-### 6.5.2 Blacklist Enforcement
+### 6.4.2 Blacklist Enforcement
 
 **How Blacklists Work:**
 - Blacklisted users cannot execute prefix commands or application commands covered by the Bot's blacklist checks
@@ -323,7 +323,7 @@ The Bot maintains global blacklists to enforce compliance with these Terms and p
 - Stored as Discord IDs; these identifiers may be personal data
 - Kept until an authorized operator removes the entry
 
-### 6.5.3 Blacklist Management
+### 6.4.3 Blacklist Management
 
 **Who Can Manage Blacklists:**
 - Bot owner (Dennis Plischke)
@@ -344,7 +344,7 @@ The Bot maintains global blacklists to enforce compliance with these Terms and p
 - Hosting illegal content
 - Other severe violations
 
-### 6.5.4 Blacklist Appeals
+### 6.4.4 Blacklist Appeals
 
 Users or server administrators who believe they have been blacklisted
 incorrectly may contact the operator for review:
@@ -357,7 +357,7 @@ incorrectly may contact the operator for review:
 
 ---
 
-## 6.6 Rate Limiting & Cooldowns
+## 6.5 Rate Limiting & Cooldowns
 
 The Bot enforces rate limits to ensure fair service:
 
@@ -475,11 +475,10 @@ The Bot uses these third-party APIs and services:
 ### 8.2 Pterodactyl Server Panel
 
 Pterodactyl controls apply only to guilds configured in the Bot's dedicated
-server allowlist. This is limited to the operator's and
-co-developer's Discord servers. Some server power commands additionally
-require a globally authorized operator. When the optional chat bridge is
-enabled, messages from its configured channel may be relayed to or from the
-game server.
+server allowlist. This is limited to the operator's and co-developer's 
+Discord servers. Some server power commands additionally require a 
+globally authorized operator. When the optional chat bridge is enabled,
+messages from its configured channel may be relayed to or from the game server.
 
 ### 8.3 Cloudflare Tunnel
 
