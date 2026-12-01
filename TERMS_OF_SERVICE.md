@@ -578,8 +578,7 @@ against:
 Nothing in these Terms excludes or limits liability or user rights where such
 exclusion or limitation is not permitted by applicable law. Any limitation of
 liability must be interpreted subject to mandatory German and EU law,
-including applicable consumer-protection rules. This draft requires legal
-review before publication.
+including applicable consumer-protection rules.
 
 ---
 
