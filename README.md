@@ -312,7 +312,7 @@ For the authoritative list, see [`requirements.txt`](./requirements.txt).
 
 ## 📖 Legal & Compliance
 
-The bot's [Terms of Service](./Legal/TERMS_OF_SERVICE.md) cover:
+The bot's [Terms of Service](/TERMS_OF_SERVICE.md) cover:
 - Usage rights and limitations
 - Acceptable use policies
 - Logging and monitoring practices
@@ -324,7 +324,7 @@ The bot's [Terms of Service](./Legal/TERMS_OF_SERVICE.md) cover:
 
 ### Privacy Policy
 
-The [Privacy Policy](./Legal/PRIVACY_POLICY.md) (document version 2.2, last updated November 6, 2026) describes:
+The [Privacy Policy](/PRIVACY_POLICY.md) (document version 2.2, last updated November 6, 2026) describes:
 - What data is collected and why
 - How data is stored and protected
 - Your rights regarding your data
