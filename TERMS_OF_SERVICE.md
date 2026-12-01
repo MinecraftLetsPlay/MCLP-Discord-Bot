@@ -135,7 +135,9 @@ The operator can run a separate, optional broadcast utility for announcements:
 The features listed above describe the current service and may change. Subject
 to applicable law and any required notice, features may be added, modified,
 suspended, or discontinued.
-While we strive to maintain stability, no feature is guaranteed to remain available indefinitely. Changes may occur due to:
+
+While we strive to maintain stability, no feature is guaranteed to remain
+available indefinitely. Changes may occur due to:
 - Technical limitations or compatibility issues
 - Third-party API changes or discontinuation
 - Security or stability concerns
@@ -178,6 +180,7 @@ If you add the Bot to your server, you are responsible for:
 
 Global administrative commands check the configured global whitelist.
 Dennis Plischke and Robin Stiller are the authorized operators for production.
+
 Guild-level commands use the configured guild authorization list or,
 for some commands, Discord administrator/server-owner
 permissions. Actual access depends on the relevant command and deployment
@@ -268,6 +271,7 @@ Moderation commands (!kick, !ban, !timeout, !warn):
 Guild command logging can be controlled with `/logging` and
 `/logging_channel`. When enabled, the Bot's ordinary guild command log records
 the command token and user, guild, and channel IDs, not command arguments.
+
 Operational logs for errors, warnings, startup/shutdown, and security issues
 are separate and are not disabled by these guild settings. Operational log
 records may include IDs or exception text.
@@ -290,7 +294,9 @@ guild logging is enabled. Operators must keep debug mode disabled in production.
 Operational configuration, active reminders, polls and votes, reaction-role
 mappings, warning records, and telemetry are persisted in the production
 MariaDB database. Some runtime state, such as music queues and limiter windows,
-is held in memory. Active reminders and polls are restored after restart.
+is held in memory.
+
+Active reminders and polls are restored after restart.
 Telemetry samples are pruned after seven days; other database records do not
 all have automatic expiration. See the Privacy Policy for details.
 
@@ -661,8 +667,9 @@ The Bot is NOT:
 These Terms are intended to be governed by German law, subject to mandatory
 consumer-protection rules and other mandatory law applicable to the user.
 Nothing in this clause removes rights that cannot legally be waived or
-restricts access to a court where applicable law provides otherwise. The
-English text is the version currently provided; a translation, if made
+restricts access to a court where applicable law provides otherwise.
+
+The English text is the version currently provided; a translation, if made
 available, does not replace mandatory rights under applicable law.
 
 ---

@@ -96,7 +96,9 @@ Operational configuration is stored in MariaDB. It can include:
 The Bot creates a `guild_settings` row when it sees a guild that has no row.
 Configuration is intended to remain until changed or deleted. The current Bot
 does not automatically delete the row when it leaves a guild; deletion must be
-performed separately by an authorized operator. Static `hangman.json`, `quiz.json`, and
+performed separately by an authorized operator.
+
+Static `hangman.json`, `quiz.json`, and
 `game_commands_data.json` contain read-only game content. Operational bot state
 is stored in MariaDB. The separate broadcast utility also writes the reports
 described in Section 3.13.
@@ -107,7 +109,9 @@ Global user and server blocklists, guild-level user lists, and dedicated-server
 allowlists store Discord IDs for access control. Entries remain in MariaDB until
 an authorized operator removes them; there is no automatic expiration in the
 application. Production database access is limited to Dennis Plischke and Robin
-Stiller as authorized administrators. Emergency state stores whether lockdown/cooldown is active, the
+Stiller as authorized administrators.
+
+Emergency state stores whether lockdown/cooldown is active, the
 activating operator's ID, and the activation time so that an active measure can
 be restored after restart. Resetting the emergency measure clears the active
 state, not necessarily historical application log entries.
@@ -133,7 +137,9 @@ warning state through the Bot; database deletion is a separate operator action.
 Music queues, current playback state, track metadata used by playback, and
 `!last` state are held in memory and normally disappear when the bot process
 stops. The configured music channel ID is stored in the guild configuration
-database. Search queries or supplied URLs are sent to YouTube/SoundCloud through
+database.
+
+Search queries or supplied URLs are sent to YouTube/SoundCloud through
 yt-dlp; those services may receive the request and the network address of the
 bot host. The Bot does not maintain a durable user search-history table.
 
@@ -142,6 +148,7 @@ bot host. The Bot does not maintain a durable user search-history table.
 Flood-protection settings (thresholds, time window, and mitigation mode) are
 stored with guild configuration in MariaDB until changed. User, channel, and
 guild activity counters and temporary cooldowns are runtime state in memory.
+
 Security telemetry stores aggregate counters; application logs may record IDs
 and trigger/error details. No dedicated per-message flood-event history table
 is written by the current code.
@@ -156,8 +163,9 @@ may contain personal information.
 
 Active reminders are restored after a bot restart. A reminder row is removed
 when the reminder is cancelled with `!reminders` or the one-shot task finishes;
-scheduled reminders remain and their next-run time is updated after each cycle. The code
-does not define an archive or automatic cleanup period for reminders that
+scheduled reminders remain and their next-run time is updated after each cycle.
+
+The code does not define an archive or automatic cleanup period for reminders that
 remain active. Limits are 25 active reminders per user, five scheduled
 reminders per user, and a minimum scheduled interval of 30 minutes.
 
@@ -170,20 +178,26 @@ selected delivery type.
 An active `!poll` is stored in MariaDB with its Discord message ID, optional
 guild ID, channel ID, creator ID, question, option labels/order, finite-vote
 setting, duration/end time, and votes. Each vote record contains the poll
-message ID, voter user ID, and selected option index. Poll questions and option
+message ID, voter user ID, and selected option index.
+
+Poll questions and option
 labels may contain personal information if users include it.
 
 Polls and votes are restored after a bot restart. A user's vote can be changed
 or removed unless the poll is finite. Poll data and votes are deleted when a
 poll expires or is deleted with `!deletepoll`; no poll history is retained by
-the application after deletion. Poll messages themselves are Discord messages
+the application after deletion.
+
+Poll messages themselves are Discord messages
 and are subject to Discord's retention and deletion controls.
 
 ### 3.11 Reaction roles
 
 Reaction-role mappings stored in MariaDB contain guild ID, channel ID, message
 ID, emoji, and role ID. The mapping remains until cleared with
-`!reactionrole clear` or removed directly from the database. When a reaction is
+`!reactionrole clear` or removed directly from the database.
+
+When a reaction is
 added or removed, the Bot looks up the mapping and changes the reacting
 member's role in Discord. The mapping table does not store a history of who
 reacted.
@@ -195,9 +209,13 @@ seconds to MariaDB. It includes bot instance ID, host name and optional
 application version; timestamps and aggregate command/message/API/error/voice/
 reconnect counts; recent command names and recent error text; latency and
 response-time metrics; process memory/CPU and task counts; guild count; and
-aggregate security/rate-limit counters. Current snapshots can include the last
+aggregate security/rate-limit counters.
+
+Current snapshots can include the last
 five command names and up to five error messages (each error text is truncated
-in the telemetry error collector). Telemetry does not intentionally attach a
+in the telemetry error collector).
+
+Telemetry does not intentionally attach a
 user ID to each counter, but error strings can include IDs or other context
 copied from an exception/log message. The Bot also stores Discord gateway
 disconnect and reconnect timestamps to calculate availability, without linking
@@ -205,7 +223,9 @@ each outage to an individual user.
 
 The latest snapshot and bot-instance history have no automatic deletion in the
 application. Individual metric samples and completed gateway outage intervals
-are automatically pruned after seven days. Aggregate counters and recent-event windows in RAM reset when the bot
+are automatically pruned after seven days.
+
+Aggregate counters and recent-event windows in RAM reset when the bot
 restarts; the database snapshot remains until overwritten for that instance.
 Dashboard responses expose only a reduced public subset; the console overlay
 reads the fuller snapshot locally.
@@ -216,7 +236,9 @@ The separate broadcast utility writes a timestamped JSON report to
 `tools/broadcast_system/logs/` after a broadcast attempt. The report contains a
 timestamp, an announcement title, up to 200 characters of the announcement
 text, success/failure/skipped counts, target guild and channel IDs, and error
-messages for failed deliveries. The preview and error details can contain
+messages for failed deliveries.
+
+The preview and error details can contain
 personal information if the announcement or an error includes it. The tool has
 no automatic report deletion; the controller or operator must manage retention
 and protect these local files. The announcement itself is sent to the selected
@@ -298,6 +320,7 @@ Human administrative access to the production server and database is limited to
 Dennis Plischke and Robin Stiller. The Bot connects with credentials supplied
 through environment configuration. Its application account is intended to
 have data read/write privileges but not schema-administration privileges.
+
 Remote server access uses the encrypted Cloudflare Tunnel described above.
 Backups of the production database are made as described in Section 6.4;
 log files are not backed up. Backup-files are not encrypted but they are protected
@@ -363,7 +386,9 @@ telemetry.
 The Bot uses Discord to receive messages/interactions and deliver replies,
 moderation actions, roles, reminders, and poll messages. Discord processes the
 relevant account, message, interaction, and server data under its own terms and
-privacy notice. The Bot also sends feature-specific requests to the services
+privacy notice.
+
+The Bot also sends feature-specific requests to the services
 below. NASA, OpenWeatherMap, Dictionary, CatFact,
 DogFact, YouTube, and SoundCloud integrations are actively used. Request
 content can be personal data depending on what a user enters.
@@ -448,7 +473,9 @@ You have the right to request deletion of your data.
 
 Deletion is not automatic when a user leaves a guild or removes the Bot. The
 controller can review a request and, where applicable, remove records from the
-live database and configured log files. Some data can remain in backups,
+live database and configured log files.
+
+Some data can remain in backups,
 Discord messages, third-party systems, or records that must be retained for a
 legitimate or legal reason. Guild staff may also control their own Discord
 messages and moderation decisions.
