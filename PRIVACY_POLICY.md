@@ -29,9 +29,7 @@ The MCLP Discord Bot ("Bot") is a comprehensive Discord application providing:
 
 This notice describes the data processed by the Bot, why it is processed, where it
 is stored, and the known retention behavior. It is an operational description,
-not a legal opinion. The controller should verify the legal bases, hosting
-location, contact details, and applicable disclosure requirements before
-publication.
+not a legal opinion.
 
 ---
 
@@ -130,16 +128,7 @@ automatic retention or deletion schedule for warning history or audit records,
 and leaving a guild does not delete them. Authorized moderators can manage
 warning state through the Bot; database deletion is a separate operator action.
 
-## 3.7 Blacklists and emergency state
-
-Blacklist entries contain Discord user or guild IDs and remain until an
-authorized operator removes them. Emergency configuration in MariaDB can
-contain the active lockdown/cooldown flag, activating user's ID, activation
-timestamp, and cooldown duration. An emergency reset changes the active
-configuration; it does not erase associated application logs. Historical
-blacklist or emergency records do not have an application-managed expiration.
-
-## 3.8 Music feature data
+## 3.7 Music feature data
 
 Music queues, current playback state, track metadata used by playback, and
 `!last` state are held in memory and normally disappear when the bot process
@@ -148,7 +137,7 @@ database. Search queries or supplied URLs are sent to YouTube/SoundCloud through
 yt-dlp; those services may receive the request and the network address of the
 bot host. The Bot does not maintain a durable user search-history table.
 
-## 3.9 Per-guild flood protection
+## 3.8 Per-guild flood protection
 
 Flood-protection settings (thresholds, time window, and mitigation mode) are
 stored with guild configuration in MariaDB until changed. User, channel, and
@@ -157,7 +146,7 @@ Security telemetry stores aggregate counters; application logs may record IDs
 and trigger/error details. No dedicated per-message flood-event history table
 is written by the current code.
 
-## 3.10 Reminder data
+## 3.9 Reminder data
 
 `!reminder` and `!scheduled-reminder` create rows in MariaDB. Stored fields
 include the reminder ID, creator user ID, optional guild ID, destination channel
@@ -176,7 +165,7 @@ Commands issued in a guild are visible in that channel to its members. Reminder
 text can also be sent by the Bot to a Discord DM or channel according to the
 selected delivery type.
 
-## 3.11 Polls and votes
+## 3.10 Polls and votes
 
 An active `!poll` is stored in MariaDB with its Discord message ID, optional
 guild ID, channel ID, creator ID, question, option labels/order, finite-vote
@@ -190,7 +179,7 @@ poll expires or is deleted with `!deletepoll`; no poll history is retained by
 the application after deletion. Poll messages themselves are Discord messages
 and are subject to Discord's retention and deletion controls.
 
-## 3.12 Reaction roles
+## 3.11 Reaction roles
 
 Reaction-role mappings stored in MariaDB contain guild ID, channel ID, message
 ID, emoji, and role ID. The mapping remains until cleared with
@@ -199,7 +188,7 @@ added or removed, the Bot looks up the mapping and changes the reacting
 member's role in Discord. The mapping table does not store a history of who
 reacted.
 
-## 3.13 Runtime telemetry
+## 3.12 Runtime telemetry
 
 Telemetry is held in memory while the process runs and written about every 15
 seconds to MariaDB. It includes bot instance ID, host name and optional
@@ -221,7 +210,7 @@ restarts; the database snapshot remains until overwritten for that instance.
 Dashboard responses expose only a reduced public subset; the console overlay
 reads the fuller snapshot locally.
 
-## 3.14 Broadcast reports
+## 3.13 Broadcast reports
 
 The separate broadcast utility writes a timestamped JSON report to
 `tools/broadcast_system/logs/` after a broadcast attempt. The report contains a
