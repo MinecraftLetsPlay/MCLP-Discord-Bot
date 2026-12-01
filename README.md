@@ -333,7 +333,7 @@ The [Privacy Policy](/PRIVACY_POLICY.md) (document version 2.2, last updated Nov
 
 ### Data Protection
 
-- **Production hosting:** Self-managed Raspberry Pi at the controller's home in Germany
+- **Production hosting:** Self-managed Raspberry Pi in Germany
 - **Database:** MariaDB; records have different retention behavior depending on the feature
 - **Logs:** The application attempts to delete log files older than 14 days; this does not apply to database records, backups, or other copies
 - **Backups:** The production database is backed up locally (compressed, SHA256 checksums, 14 most recent kept); log files are not. Deleted records can remain in backups until rotated out
