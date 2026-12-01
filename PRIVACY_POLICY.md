@@ -250,9 +250,6 @@ advertising.
 
 ## 5. Legal Basis for Data Processing (DSGVO Article 6)
 
-The controller must identify and document the legal basis applicable to each
-processing purpose.
-
 ### Article 6(1)(b) DSGVO - Performance of a Contract
 
 **What:** Processing necessary to provide a feature requested by a user or server, such as executing a command, delivering a reminder, or operating configured moderation features.
@@ -262,7 +259,7 @@ processing purpose.
 - Storing your configurations
 - Executing requested actions (reminders, music, games, etc.)
 
-**Duration:** For the time needed to provide the feature and for the retention period described in Section 5.3. Different records have different lifetimes; not all data is deleted 14 days after use.
+**Duration:** For the time needed to provide the feature and for the retention period described in Section 6.3. Different records have different lifetimes; not all data is deleted 14 days after use.
 
 ### Article 6(1)(f) DSGVO - Legitimate Interests
 
@@ -275,7 +272,7 @@ restrict processing.
 
 - Data is processed for the purposes described in this notice
 - The applicable legal basis depends on the specific processing and must be confirmed by the controller
-- You may exercise the rights described in Section 7, subject to applicable law
+- You may exercise the rights described in Section 8, subject to applicable law
 
 ---
 
@@ -302,11 +299,11 @@ Dennis Plischke and Robin Stiller. The Bot connects with credentials supplied
 through environment configuration. Its application account is intended to
 have data read/write privileges but not schema-administration privileges.
 Remote server access uses the encrypted Cloudflare Tunnel described above.
-Backups of the production database are made as described in Section 5.4;
+Backups of the production database are made as described in Section 6.4;
 log files are not backed up. Backup-files are not encrypted but they are protected
-by restrictive file 
+by restrictive file permissions.
 
-Data is not used for advertising or sold. Data is sent to external services when required for a requested feature; see Section 6. Those services process requests under their own terms and privacy notices.
+Data is not used for advertising or sold. Data is sent to external services when required for a requested feature; see Section 7. Those services process requests under their own terms and privacy notices.
 
 ### 6.3 Retention and deletion
 
@@ -325,11 +322,11 @@ The application does not apply one universal 14-day deletion period. Current beh
 | Reminders | Active rows remain until cancellation or task completion; recurring reminders remain active and their next-run time is updated. Both can be deleted using `!reminders`. |
 | Polls, options and votes | Active records are restored after restart and deleted when the poll ends or is deleted. There is no poll history after deletion. |
 | Music queues, rate-limit windows, flood counters, active minigames | Runtime memory only; normally lost when the process stops. |
-| Production database backups | Full compressed dumps. The 14 most recent are kept; older ones are deleted automatically. See Section 5.4. |
+| Production database backups | Full compressed dumps. The 14 most recent are kept; older ones are deleted automatically. See Section 6.4. |
 | Static game JSON files | Application content, not user records; read-only and not written by the Bot. |
 
 Records deleted from the live database can remain in existing backups until
-those backups are replaced under the retention rule in Section 5.4.
+those backups are replaced under the retention rule in Section 6.4.
 Application log files are not included in backups.
 
 ### 6.4 Database backups
@@ -421,7 +418,7 @@ content can be personal data depending on what a user enters.
 ### 7.10 Cloudflare Tunnel
 - **Purpose:** Encrypted remote access to the self-hosted production server.
 - **Data:** Cloudflare may process connection metadata to provide the tunnel.
-    Bot records remain on the Pi. Confirm tunnel settings and Cloudflare's terms.
+    Bot records remain on the Pi.
 
 The monitoring dashboard exposes a limited status/metrics endpoint. Its public
 JSON excludes user IDs, message content, detailed errors, and security details.
@@ -459,7 +456,7 @@ messages and moderation decisions.
 Command logging can be controlled by guild logging settings and channel rules.
 Those settings do not control all operational logs or feature-required database
 records. Log files have an attempted 14-day cleanup; database retention differs
-by record type as described in Section 5.3.
+by record type as described in Section 6.3.
 
 ### Restriction and objection
 You may contact the controller to exercise applicable rights to restrict
@@ -577,7 +574,7 @@ timeline; notification requirements depend on the circumstances.
 
 **Data Controller:**
 Dennis Plischke  
-Germany (Hosting location is described in Section 5.1)
+Germany (Hosting location is described in Section 6.1)
 
 **Contact Methods for Privacy Inquiries:**
 
@@ -644,7 +641,7 @@ by law.
 
 | Data category | Examples | Storage | Current deletion behavior |
 |---|---|---|---|
-| Discord identifiers | User, guild, channel, message and role IDs | MariaDB, logs, or runtime memory depending on feature | Varies by feature; see Section 5.3 |
+| Discord identifiers | User, guild, channel, message and role IDs | MariaDB, logs, or runtime memory depending on feature | Varies by feature; see Section 6.3 |
 | Command and message data | Command token, requested content, debug guild content | Logs or transient processing | 14-day log cleanup; feature data varies |
 | Configuration and access lists | Settings, channel rules, user/guild IDs, emergency settings | MariaDB | Until changed/removed; no leave-guild auto-deletion |
 | Moderation records | User/moderator IDs, guild, reason, case and timestamps | MariaDB | No automatic expiry in application |
@@ -670,7 +667,7 @@ A: Yes. Use `/logging off` to disable command execution logging for the entire s
 A: No. It controls guild command logging. It does not disable database records required by features, moderation, telemetry, or operational error logging.
 
 **Q: How do I request access or deletion?**
-A: Contact the controller using Section 10. The Bot has no self-service export. Deletion is reviewed by the controller; there is no universal 14-day deletion of all records.
+A: Contact the controller using Section 11. The Bot has no self-service export. Deletion is reviewed by the controller; there is no universal 14-day deletion of all records.
 
 **Q: Is my music history logged?**
 A: No. Music playback doesn't create command logs. Only operational logs (errors/warnings) apply. Music queue data is stored in-memory only and lost on restart.
