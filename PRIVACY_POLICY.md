@@ -8,7 +8,7 @@
 
 Dennis Plischke  
 Discord Server: MCLP (MinecraftLetsPlay)  
-Location: Germany; production database hosted on a self-managed Raspberry Pi at the controller's home
+Location: Germany; production database hosted on a self-managed Raspberry Pi in Germany
 
 ---
 
@@ -279,14 +279,14 @@ restrict processing.
 
 ---
 
-## 5. Data Storage and Security
+## 6. Data Storage and Security
 
-### 5.1 Storage location and system
+### 6.1 Storage location and system
 
 Production operational records are stored in MariaDB on a self-managed
-Raspberry Pi located at the controller's home in Germany. The production
-database is authoritative; production data is not copied to the development
-database. The separate development database contains outdated and test data.
+Raspberry Pi located in Germany. The production database is authoritative; 
+production data is not copied to the development database. 
+The separate development database contains outdated and test data.
 Production and development data must not be treated as synchronized.
 
 Remote access to the server is through a Cloudflare Tunnel using encrypted
@@ -295,7 +295,7 @@ providing the tunnel; see Cloudflare's privacy information. The database is not
 intended to be directly exposed to the public internet. Static game content
 remains in read-only JSON files in the application repository.
 
-### 5.2 Access and protective measures
+### 6.2 Access and protective measures
 
 Human administrative access to the production server and database is limited to
 Dennis Plischke and Robin Stiller. The Bot connects with credentials supplied
@@ -303,12 +303,12 @@ through environment configuration. Its application account is intended to
 have data read/write privileges but not schema-administration privileges.
 Remote server access uses the encrypted Cloudflare Tunnel described above.
 Backups of the production database are made as described in Section 5.4;
-log files are not backed up. Encryption at rest is not claimed by this notice,
-including for backup files.
+log files are not backed up. Backup-files are not encrypted but they are protected
+by restrictive file 
 
 Data is not used for advertising or sold. Data is sent to external services when required for a requested feature; see Section 6. Those services process requests under their own terms and privacy notices.
 
-### 5.3 Retention and deletion
+### 6.3 Retention and deletion
 
 The application does not apply one universal 14-day deletion period. Current behavior is:
 
@@ -332,7 +332,7 @@ Records deleted from the live database can remain in existing backups until
 those backups are replaced under the retention rule in Section 5.4.
 Application log files are not included in backups.
 
-### 5.4 Database backups
+### 6.4 Database backups
 
 The production MariaDB database is backed up by a script on the production
 server. A backup is a full dump of the database and therefore contains all
@@ -361,7 +361,7 @@ telemetry.
 
 ---
 
-## 6. Third-Party Services
+## 7. Third-Party Services
 
 The Bot uses Discord to receive messages/interactions and deliver replies,
 moderation actions, roles, reminders, and poll messages. Discord processes the
@@ -371,54 +371,54 @@ below. NASA, OpenWeatherMap, Dictionary, CatFact,
 DogFact, YouTube, and SoundCloud integrations are actively used. Request
 content can be personal data depending on what a user enters.
 
-### 6.1 NASA services
+### 7.1 NASA services
 - **Purpose:** Astronomy features such as `!apod`, `!marsphoto`, and `!asteroids`
 - **Data Sent:** The feature's API request and configured credential. Any
     user-supplied query parameters are sent with the request. The Bot does not
     intentionally attach the user's Discord ID.
 - **Privacy:** See NASA's privacy notice.
 
-### 6.2 OpenWeatherMap
+### 7.2 OpenWeatherMap
 - **Purpose:** Weather and city information (`!weather`, `!city`, `!time`)
 - **Data Sent:** The location text supplied to the command and API credentials. A location can reveal information about a person depending on the value entered.
 - **Privacy:** See OpenWeatherMap's privacy notice.
 
-### 6.3 Dictionary API
+### 7.3 Dictionary API
 - **Purpose:** Word definitions used by game/utility features
 - **Data Sent:** The requested word or lookup term; no Discord user ID is intentionally attached.
 - **Privacy:** See the API provider's privacy information.
 
-### 6.4 CatFact API
+### 7.4 CatFact API
 - **Purpose:** Generic cat facts (`!catfact`)
 - **Data Sent:** A generic request; no user ID or message content is intentionally sent.
 - **Privacy:** See the provider's privacy notice.
 
-### 6.5 DogFact API
+### 7.5 DogFact API
 - **Purpose:** Generic dog facts (`!dogfact`)
 - **Data Sent:** A generic request; no user ID or message content is intentionally sent.
 - **Privacy:** See the provider's privacy notice.
 
-### 6.6 YouTube and yt-dlp
+### 7.6 YouTube and yt-dlp
 - **Purpose:** Music search and playback (`!play` and related commands)
 - **Data Sent:** Search queries, URLs, or video identifiers used to retrieve media. Requests originate from the Bot host and may expose its network address to the service.
 - **Privacy:** See YouTube's privacy notice and terms.
 
-### 6.7 SoundCloud
+### 7.7 SoundCloud
 - **Purpose:** Music playback from SoundCloud URLs
 - **Data Sent:** The supplied track URL or identifier; requests originate from the Bot host.
 - **Privacy:** See SoundCloud's privacy notice and terms.
 
-### 6.8 Discord Status API
+### 7.8 Discord Status API
 - **Purpose:** Display public Discord service status (`!status` command)
 - **Data Sent:** A generic request for public status information; no user ID or command text is intentionally attached.
 
-### 6.9 Pterodactyl server panel
+### 7.9 Pterodactyl server panel
 - **Purpose:** Server status/control commands and the optional Discord-to-game chat bridge
 - **Access:** This integration is limited to the operator's and co-developer's Discord servers and their authorized members.
 - **Data Sent:** Server-control requests and, when enabled, Discord channel messages selected for relay. Server console events can be returned to the configured Discord channel.
 - **Privacy:** The panel operator/provider may process requests and network metadata under their own terms. Do not send sensitive information through a channel configured for chat relay.
 
-### 6.10 Cloudflare Tunnel
+### 7.10 Cloudflare Tunnel
 - **Purpose:** Encrypted remote access to the self-hosted production server.
 - **Data:** Cloudflare may process connection metadata to provide the tunnel.
     Bot records remain on the Pi. Confirm tunnel settings and Cloudflare's terms.
@@ -429,7 +429,7 @@ The local console overlay can display fuller telemetry from the database.
 
 ---
 
-## 7. Your Rights and Requests
+## 8. Your Rights and Requests
 
 ### Article 15: Right of Access
 You have the right to know what personal data we hold about you.
@@ -492,7 +492,7 @@ not disable all operational logging or feature persistence.
 
 ---
 
-## 8. Rate Limiting & Performance Protection
+## 9. Rate Limiting & Performance Protection
 
 To prevent abuse and ensure fair service:
 
@@ -564,7 +564,7 @@ To prevent abuse and ensure fair service:
 
 ---
 
-## 9. Data Breach & Incident Response
+## 10. Data Breach & Incident Response
 
 The controller will assess and handle a suspected personal-data breach under
 applicable law, including any required supervisory-authority or affected-person
@@ -573,11 +573,11 @@ timeline; notification requirements depend on the circumstances.
 
 ---
 
-## 10. Controller & Contact
+## 11. Controller & Contact
 
 **Data Controller:**
 Dennis Plischke  
-Germany (controller-provided location; hosting location is described in Section 5.1 and should be confirmed for the current deployment)
+Germany (Hosting location is described in Section 5.1)
 
 **Contact Methods for Privacy Inquiries:**
 
@@ -609,7 +609,7 @@ Please do not send passwords, API keys, or other credentials in a privacy reques
 
 ---
 
-## 11. Changes to This Policy
+## 12. Changes to This Policy
 
 We review and update this policy:
 - Every 6 months minimum
